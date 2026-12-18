@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NewsRadar</title>
+<script>
+  // Send a reader to their own language if we have it, English otherwise.
+  (function () {
+    var want = (navigator.languages || [navigator.language || "en"])
+      .map(function (l) { return String(l).slice(0, 2).toLowerCase(); });
+    var have = ["en", "tr", "de"];
+    var pick = "en";
+    for (var i = 0; i < want.length; i++) {
+      if (have.indexOf(want[i]) !== -1) { pick = want[i]; break; }
+    }
+    location.replace(pick + "/index.html");
+  })();
+</script>
+<meta http-equiv="refresh" content="0; url=en/index.html">
+<style>body{font-family:system-ui,sans-serif;padding:40px;text-align:center}
+a{color:#0e6f80}</style></head>
+<body><p>NewsRadar</p>
+<p><a href="en/index.html">English</a> &middot;
+   <a href="tr/index.html">T&uuml;rk&ccedil;e</a> &middot;
+   <a href="de/index.html">Deutsch</a></p></body></html>
